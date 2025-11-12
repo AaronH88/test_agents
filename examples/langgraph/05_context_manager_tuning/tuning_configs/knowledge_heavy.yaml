@@ -1,0 +1,82 @@
+# Knowledge-Heavy Applications Profile
+# Optimized for: Research, documentation, legal analysis, academic work
+# Characteristics: High retrieval volume, extensive grounding, comprehensive citations
+
+profile_name: knowledge_heavy
+description: Optimized for research and documentation tasks requiring comprehensive information
+use_cases:
+  - legal research
+  - academic analysis
+  - technical documentation
+  - medical research
+
+# === RETRIEVAL CONFIGURATION ===
+# Cast wide net, get comprehensive results
+retrieval_strategy: hybrid
+semantic_weight: 0.8  # Favor conceptual understanding
+keyword_weight: 0.2
+max_results: 12  # More documents for comprehensive coverage
+similarity_threshold: 0.5  # Lower threshold for broader coverage
+diversity_threshold: 0.2  # Allow similar sources if relevant
+enable_reranking: true
+reranking_model: null
+
+# Chunking: Larger chunks for more context
+chunk_size: 1000
+chunk_overlap: 100
+respect_boundaries: true
+
+# === CONTEXT ASSEMBLY ===
+# Large context window, favor retrieval
+context_window_size: 8000
+context_priority: relevant
+grounding_minimum: 0.8  # High grounding requirement
+relevance_minimum: 0.6
+confidence_minimum: 0.7
+
+# Context composition: Heavy on retrieval
+retrieval_context_ratio: 0.7  # 70% for documents
+history_context_ratio: 0.25   # 25% for conversation
+system_context_ratio: 0.05    # 5% for system
+
+# === HISTORY MANAGEMENT ===
+# Keep substantial history for complex topics
+history_strategy: smart_truncation
+max_history_messages: 100
+max_history_tokens: 4000
+recent_message_weight: 0.6  # Balance recent with important
+critical_message_weight: 1.0
+enable_summarization: true
+summarization_threshold: 30
+
+# === GENERATION PARAMETERS ===
+# Conservative, factual
+temperature: 0.3  # Lower creativity for factual accuracy
+top_p: 0.8
+max_tokens: null
+enable_streaming: false
+prompt_template: detailed
+
+# === QUALITY REQUIREMENTS ===
+# High standards
+require_citations: true
+citation_format: footnotes
+require_source_diversity: true
+min_source_count: 3
+fallback_on_low_confidence: true
+enable_verification: true
+
+# === SCORING WEIGHTS ===
+# Emphasize grounding
+grounding_score_weight: 0.6  # High grounding emphasis
+relevance_score_weight: 0.3
+confidence_score_weight: 0.1
+
+# === PERFORMANCE OPTIMIZATION ===
+enable_caching: true
+cache_ttl_seconds: 300
+parallel_retrieval: false
+max_concurrent_requests: 3
+
+# === CUSTOM PARAMETERS ===
+custom_parameters: {}

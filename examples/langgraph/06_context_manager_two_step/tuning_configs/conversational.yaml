@@ -1,0 +1,83 @@
+# Conversational Applications Profile
+# Optimized for: Customer support, personal assistants, chat applications
+# Characteristics: Natural responses, conversation continuity, moderate retrieval
+
+profile_name: conversational
+description: Optimized for natural conversation and customer interaction
+use_cases:
+  - customer support
+  - personal assistant
+  - chat applications
+  - help desk
+
+# === RETRIEVAL CONFIGURATION ===
+# Moderate, focused on immediate relevance
+retrieval_strategy: semantic
+semantic_weight: 0.9  # Heavy semantic for natural understanding
+keyword_weight: 0.1
+max_results: 3  # Fewer results to keep responses conversational
+similarity_threshold: 0.6
+diversity_threshold: 0.3
+enable_reranking: false  # Keep it simple and fast
+reranking_model: null
+
+# Chunking: Standard size for conversational context
+chunk_size: 400
+chunk_overlap: 40
+respect_boundaries: true
+
+# === CONTEXT ASSEMBLY ===
+# Favor conversation history
+context_window_size: 3000
+context_priority: recent
+grounding_minimum: 0.4  # Lower grounding for natural flow
+relevance_minimum: 0.5
+confidence_minimum: 0.6
+
+# Context composition: Heavy on conversation history
+retrieval_context_ratio: 0.3   # 30% for documents
+history_context_ratio: 0.6     # 60% for conversation flow
+system_context_ratio: 0.1      # 10% for system context
+
+# === HISTORY MANAGEMENT ===
+# Extensive conversation memory
+history_strategy: recent_only
+max_history_messages: 50
+max_history_tokens: 3000
+recent_message_weight: 1.0  # Strong recency focus
+critical_message_weight: 1.0
+enable_summarization: false  # Keep actual conversation
+summarization_threshold: 15
+
+# === GENERATION PARAMETERS ===
+# Natural and engaging
+temperature: 0.8  # Higher creativity for natural responses
+top_p: 0.9
+max_tokens: null
+enable_streaming: false
+prompt_template: concise
+
+# === QUALITY REQUIREMENTS ===
+# Balanced for conversation flow
+require_citations: false  # Don't interrupt conversation flow
+citation_format: none
+require_source_diversity: false
+min_source_count: 1
+fallback_on_low_confidence: false  # Keep conversation flowing
+enable_verification: false
+
+# === SCORING WEIGHTS ===
+# Balance with emphasis on relevance
+grounding_score_weight: 0.2
+relevance_score_weight: 0.6  # High relevance to user's immediate need
+confidence_score_weight: 0.2
+
+# === PERFORMANCE OPTIMIZATION ===
+# Optimize for speed
+enable_caching: true
+cache_ttl_seconds: 600  # Longer cache for conversations
+parallel_retrieval: true
+max_concurrent_requests: 3
+
+# === CUSTOM PARAMETERS ===
+custom_parameters: {}

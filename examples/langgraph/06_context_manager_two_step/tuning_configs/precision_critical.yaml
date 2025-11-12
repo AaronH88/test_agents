@@ -1,0 +1,82 @@
+# Precision-Critical Applications Profile
+# Optimized for: Medical diagnosis, financial analysis, code generation, safety-critical systems
+# Characteristics: High confidence requirements, structured validation, conservative fallbacks
+
+profile_name: precision_critical
+description: Optimized for applications requiring high precision and verification
+use_cases:
+  - medical diagnosis
+  - financial analysis
+  - legal advice
+  - safety systems
+
+# === RETRIEVAL CONFIGURATION ===
+# High precision, fewer but better results
+retrieval_strategy: hybrid
+semantic_weight: 0.5  # Balance semantic and exact matches
+keyword_weight: 0.5   # High keyword weight for precision
+max_results: 5  # Fewer, higher-quality results
+similarity_threshold: 0.7  # High threshold but achievable
+diversity_threshold: 0.4  # Require distinct sources
+enable_reranking: true
+reranking_model: null
+
+# Chunking: Smaller, precise chunks
+chunk_size: 300
+chunk_overlap: 30
+respect_boundaries: true
+
+# === CONTEXT ASSEMBLY ===
+# Moderate size, high quality requirements
+context_window_size: 4000
+context_priority: relevant
+grounding_minimum: 0.8  # High grounding requirement but achievable
+relevance_minimum: 0.8
+confidence_minimum: 0.85  # High confidence required
+
+# Context composition: Balanced but rigorous
+retrieval_context_ratio: 0.6
+history_context_ratio: 0.3
+system_context_ratio: 0.1
+
+# === HISTORY MANAGEMENT ===
+# Moderate history, focus on recent precision
+history_strategy: smart_truncation
+max_history_messages: 30
+max_history_tokens: 2000
+recent_message_weight: 0.9  # Strong recency bias
+critical_message_weight: 1.2  # Boost critical messages
+enable_summarization: false
+summarization_threshold: 20
+
+# === GENERATION PARAMETERS ===
+# Very conservative
+temperature: 0.1  # Minimal creativity
+top_p: 0.7        # Conservative sampling
+max_tokens: null
+enable_streaming: false
+prompt_template: standard
+
+# === QUALITY REQUIREMENTS ===
+# Maximum verification
+require_citations: true
+citation_format: inline
+require_source_diversity: true
+min_source_count: 2
+fallback_on_low_confidence: true
+enable_verification: true
+
+# === SCORING WEIGHTS ===
+# Balance all factors with slight confidence emphasis
+grounding_score_weight: 0.35
+relevance_score_weight: 0.35
+confidence_score_weight: 0.3  # Higher confidence weight
+
+# === PERFORMANCE OPTIMIZATION ===
+enable_caching: true
+cache_ttl_seconds: 300
+parallel_retrieval: false
+max_concurrent_requests: 3
+
+# === CUSTOM PARAMETERS ===
+custom_parameters: {}

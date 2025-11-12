@@ -1,0 +1,88 @@
+# Creative Applications Profile
+# Optimized for: Content generation, brainstorming, creative writing, marketing
+# Characteristics: High creativity, diverse sources, experimental responses
+
+profile_name: creative
+description: Optimized for creative tasks and content generation
+use_cases:
+  - content creation
+  - brainstorming
+  - creative writing
+  - marketing
+
+# === RETRIEVAL CONFIGURATION ===
+# Diverse inspiration sources
+retrieval_strategy: semantic
+semantic_weight: 0.9  # Semantic for creative connections
+keyword_weight: 0.1
+max_results: 8  # More diverse sources for inspiration
+similarity_threshold: 0.4  # Lower threshold for diverse inspiration
+diversity_threshold: 0.5  # Encourage diverse sources
+enable_reranking: true  # Rerank for novelty
+reranking_model: null
+
+# Chunking: Larger chunks for creative context
+chunk_size: 800
+chunk_overlap: 80
+respect_boundaries: true
+
+# === CONTEXT ASSEMBLY ===
+# Large context for creative exploration
+context_window_size: 6000
+context_priority: diverse
+grounding_minimum: 0.3  # Lower grounding for creativity
+relevance_minimum: 0.4
+confidence_minimum: 0.5  # Allow experimental responses
+
+# Context composition: Balance retrieval and history
+retrieval_context_ratio: 0.5
+history_context_ratio: 0.4
+system_context_ratio: 0.1
+
+# === HISTORY MANAGEMENT ===
+# Moderate history for creative continuity
+history_strategy: summarized
+max_history_messages: 40
+max_history_tokens: 2500
+recent_message_weight: 0.7
+critical_message_weight: 1.0
+enable_summarization: true
+summarization_threshold: 15
+
+# === GENERATION PARAMETERS ===
+# Maximum creativity
+temperature: 1.0  # High creativity
+top_p: 0.95      # Broader sampling
+max_tokens: null
+enable_streaming: false
+prompt_template: creative
+
+# === QUALITY REQUIREMENTS ===
+# Flexible for creativity
+require_citations: false  # Don't constrain creativity
+citation_format: none
+require_source_diversity: true  # Encourage diverse inspiration
+min_source_count: 3
+fallback_on_low_confidence: false  # Embrace experimental ideas
+enable_verification: false
+
+# === SCORING WEIGHTS ===
+# Emphasize relevance and allow lower grounding
+grounding_score_weight: 0.2  # Lower grounding weight
+relevance_score_weight: 0.5  # Medium relevance
+confidence_score_weight: 0.3  # Allow uncertainty for creativity
+
+# === PERFORMANCE OPTIMIZATION ===
+enable_caching: true
+cache_ttl_seconds: 300
+parallel_retrieval: false
+max_concurrent_requests: 3
+
+# === CUSTOM PARAMETERS ===
+# Creative-specific settings
+custom_parameters:
+  enable_multiple_responses: true
+  response_variants: 3
+  novelty_bonus: 0.2
+  encourage_metaphors: true
+  allow_speculation: true

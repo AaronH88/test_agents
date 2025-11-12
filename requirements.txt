@@ -7,3 +7,4 @@ ddgs
 mcp[cli]
 python-dotenv
 pydantic
+rank_bm25
